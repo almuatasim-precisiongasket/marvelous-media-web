@@ -15,10 +15,11 @@ export const LoadingScreen = () => {
       ease: [0.76, 0, 0.24, 1], // Cinematic ease in-out
       onUpdate: (value) => {
         setDisplayCount(Math.round(value));
-      },
-      onComplete: () => {
-        setTimeout(() => setIsVisible(false), 600); // Elegant wait at 100%
       }
+    });
+    
+    controls.then(() => {
+      setTimeout(() => setIsVisible(false), 600); // Elegant wait at 100%
     });
 
     return () => controls.stop();
