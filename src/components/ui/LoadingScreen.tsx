@@ -7,6 +7,7 @@ export const LoadingScreen = () => {
   const [displayCount, setDisplayCount] = useState(0);
   
   const count = useMotionValue(0);
+  const widthTransform = useTransform(count, (v) => `${Math.round(v)}%`);
 
   useEffect(() => {
     // Easing count from 0 to 100
@@ -153,7 +154,7 @@ export const LoadingScreen = () => {
             >
               <motion.div
                 className="absolute inset-y-0 left-0 bg-gradient-to-r from-gold/50 via-gold to-ivory shadow-[0_0_15px_rgba(197,160,68,0.8)]"
-                style={{ width: useTransform(count, (v) => `${v}%`) }}
+                style={{ width: widthTransform }}
               />
             </motion.div>
           </div>
